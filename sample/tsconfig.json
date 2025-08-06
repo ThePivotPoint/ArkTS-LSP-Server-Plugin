@@ -1,23 +1,31 @@
 {
-  "extends": "@arkts/declarations/dist/tsconfig.base.json",
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
     "lib": ["ESNext"],
-    "types": ["@arkts/declarations"],
     "experimentalDecorators": true,
     "allowArbitraryExtensions": true,
     "allowImportingTsExtensions": true,
     "emitDeclarationOnly": true,
     "strictPropertyInitialization": false,
     "declaration": true,
+    "baseUrl": ".",
     "paths": {
-      "*": ["./oh_modules/*"]
+      "*": ["./oh_modules/*"],
+      "@ohos/*": ["../packages/declarations/ets/api/@ohos/*"],
+      "@kit/*": ["../packages/declarations/ets/kits/@kit/*"],
+      "component/*": ["../packages/declarations/ets/component/*"],
+      "@arkts/*": ["../packages/declarations/ets/arkts/*"]
     }
   },
-  "include": ["./**/*.ets"],
-  "files": []
-  // 测试JSON5注释 v0.1.16版本后能正常在tsconfig.json中使用注释
+  "include": [
+    "**/*.ets",
+    "**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "oh_modules"
+  ]
 }
